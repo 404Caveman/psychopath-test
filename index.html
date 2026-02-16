@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1b1f2a">
+  <title>Psychopath Level Test</title>
+  <style>
+    :root{
+      --bg1:#fff6fb;
+      --bg2:#f3fbff;
+      --card:#ffffffcc;
+      --ink:#1b1f2a;
+      --muted:#5c6375;
+      --accent:#ff4fa3;
+      --accent2:#4fd1ff;
+      --good:#31c48d;
+      --warn:#ffb020;
+      --bad:#ff5a5f;
+      --shadow: 0 10px 30px rgba(0,0,0,.10);
+      --radius: 18px;
+      --maxw: 520px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      min-height:100svh;
+      background:
+        radial-gradient(900px 500px at 10% 10%, var(--bg1), transparent 65%),
+        radial-gradient(900px 500px at 90% 20%, var(--bg2), transparent 60%),
+        linear-gradient(180deg, #ffffff, #f7f9ff);
+      display:flex;
+      justify-content:center;
+      padding:20px 14px 40px;
+    }
+    .app{ width:100%; max-width:var(--maxw); display:flex; flex-direction:column; gap:14px; }
+    .card{
+      background:var(--card);
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,.6);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .topbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.2px; }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      background:#fff; border:1px solid rgba(0,0,0,.08);
+      border-radius:999px; padding:8px 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.05);
+    }
+    select{ border:0; background:transparent; font-weight:800; color:var(--ink); outline:none; }
+    h1{ margin:10px 0 8px; font-size: clamp(26px, 4vw, 34px); line-height:1.1; }
+    p{ margin:0; color:var(--muted); line-height:1.45 }
+    .illustration{
+      width:100%; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,79,163,.14), rgba(79,209,255,.16));
+      border:1px solid rgba(0,0,0,.06);
+      padding:14px; overflow:hidden; position:relative;
+    }
+    .btn{
+      width:100%;
+      border:0; border-radius: 14px;
+      padding:14px 14px;
+      font-weight:900; font-size:16px;
+      cursor:pointer; color:white;
+      background: linear-gradient(135deg, var(--accent), #ff7bd1);
+      box-shadow: 0 12px 26px rgba(255,79,163,.25);
+      transition: transform .06s ease, filter .2s ease;
+      user-select:none; -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active{ transform: translateY(1px) scale(.995); filter:saturate(1.05); }
+    .btn.secondary{
+      background: linear-gradient(135deg, #2b2f3a, #4a4f5f);
+      box-shadow: 0 12px 26px rgba(0,0,0,.18);
+    }
+    .grid2{ display:grid; grid-template-columns:1fr; gap:10px; }
+    .answers{ display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
+    .answer{
+      text-align:left;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:14px;
+      padding:14px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+      cursor:pointer;
+      font-weight:850;
+      color:var(--ink);
+      transition: transform .06s ease, border-color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .answer:active{ transform: translateY(1px) scale(.995); }
+    .metaRow{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      margin-top:12px; color:var(--muted); font-weight:800; font-size:13px;
+    }
+    .bar{ height:10px; width:100%; background: rgba(0,0,0,.06); border-radius:999px; overflow:hidden; }
+    .bar > div{
+      height:100%; width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width .35s ease;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:999px;
+      font-weight:900;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .levelDot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--good);
+      box-shadow: 0 0 0 6px rgba(49,196,141,.16);
+    }
+    .small{ font-size:12px; color:var(--muted) }
+    .footerNote{ text-align:center; font-size:12px; color:var(--muted); padding:4px 10px; }
+    .hidden{ display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card topbar">
+      <div class="brand">
+        <span style="font-size:20px">🧠</span>
+        <span id="appTitleTiny">Psychopath Level Test</span>
+      </div>
+      <div class="pill">
+        <span style="font-size:16px">🌐</span>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TITLE -->
+    <div id="screenTitle" class="card">
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 800 360" width="100%" height="auto" role="img" aria-label="Cute brain character illustration">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff4fa3" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#4fd1ff" stop-opacity="0.9"/>
+            </linearGradient>
+            <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="800" height="360" rx="26" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="130" cy="90" r="55" fill="url(#g1)" opacity="0.18"/>
+          <circle cx="680" cy="70" r="70" fill="url(#g1)" opacity="0.14"/>
+          <circle cx="700" cy="270" r="90" fill="url(#g1)" opacity="0.10"/>
+
+          <g filter="url(#s)" transform="translate(270,60)">
+            <path d="M140,230
+                     c-60,0 -120,-35 -120,-110
+                     c0,-50 25,-80 55,-95
+                     c10,-35 38,-55 70,-55
+                     c30,0 55,14 68,40
+                     c35,8 57,38 57,76
+                     c0,70 -55,144 -130,144z"
+                  fill="#fff" stroke="rgba(0,0,0,.08)" stroke-width="6" />
+            <circle cx="105" cy="135" r="10" fill="#1b1f2a"/>
+            <circle cx="175" cy="135" r="10" fill="#1b1f2a"/>
+            <path d="M125,165 q30,20 60,0" fill="none" stroke="#1b1f2a" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="85" cy="152" r="12" fill="#ff4fa3" opacity=".25"/>
+            <circle cx="195" cy="152" r="12" fill="#ff4fa3" opacity=".25"/>
+            <path d="M105,78 q-10,-18 6,-32 q18,8 12,30" fill="none" stroke="#ff4fa3" stroke-width="10" stroke-linecap="round"/>
+            <path d="M175,78 q10,-18 -6,-32 q-18,8 -12,30" fill="none" stroke="#ff4fa3" stroke-width="10" stroke-linecap="round"/>
+            <path d="M85,110 q30,-35 60,0 q30,35 60,0" fill="none" stroke="rgba(79,209,255,.55)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M90,200 q45,-30 90,0 q45,30 90,0" fill="none" stroke="rgba(255,79,163,.35)" stroke-width="10" stroke-linecap="round"/>
+          </g>
+
+          <text x="60" y="220" font-size="42">😇</text>
+          <text x="720" y="150" font-size="42">😈</text>
+          <text x="120" y="310" font-size="42">✨</text>
+          <text x="650" y="320" font-size="42">🫧</text>
+        </svg>
+      </div>
+
+      <h1 id="appTitle">Psychopath Level Test</h1>
+      <p id="appDesc">A playful, fictional quiz. Pick what you’d do — we’ll reveal your “level”.</p>
+
+      <div class="grid2" style="margin-top:14px">
+        <button id="btnStart" class="btn">Start</button>
+        <button id="btnHow" class="btn secondary">How it works</button>
+      </div>
+
+      <p class="small" id="disclaimer" style="margin-top:10px">
+        For entertainment only — not a medical or psychological diagnosis.
+      </p>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="screenQuiz" class="card hidden">
+      <div class="metaRow">
+        <div class="badge">
+          <span class="levelDot" id="dot"></span>
+          <span id="progressText">Q 1 / 20</span>
+        </div>
+        <div id="scoreHint" class="small">Pick honestly 😌</div>
+      </div>
+      <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+
+      <h1 id="qText" style="margin-top:14px;font-size:22px;">Question</h1>
+      <div id="answers" class="answers"></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="screenResult" class="card hidden">
+      <div class="badge" style="justify-content:center;">
+        <span class="levelDot" id="dot2"></span>
+        <span id="resultTitle">Result</span>
+      </div>
+
+      <h1 id="resultLevel" style="text-align:center;margin-top:14px;">Result</h1>
+      <p id="resultDesc" style="text-align:center;margin-top:6px;"></p>
+
+      <div style="margin-top:16px" class="card">
+        <div class="metaRow" style="margin-top:0">
+          <div><strong id="scoreLabel">Your score</strong></div>
+          <div><span id="scoreValue">0</span><span id="scoreMax"> / 60</span></div>
+        </div>
+        <p class="small" id="scoreExpl" style="margin-top:10px;">
+          Higher score = colder choices in this fictional quiz.
+        </p>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <button id="btnRestart" class="btn">Play again</button>
+        <button id="btnShare" class="btn secondary">Share</button>
+      </div>
+
+      <p class="footerNote" id="footerNote">Made for mobile web ✨</p>
+    </div>
+  </div>
+
+<script>
+  // --- i18n strings ---
+  const T = {
+    en: {
+      title: "Psychopath Level Test",
+      desc: "A playful, fictional quiz. Pick what you’d do — we’ll reveal your “level”.",
+      start: "Start",
+      how: "How it works",
+      howMsg: "20 questions. Each answer adds points. Higher score = ‘colder’ choices (fictional).",
+      disclaimer: "For entertainment only — not a medical or psychological diagnosis.",
+      pickHint: "Pick honestly 😌",
+      scoreLabel: "Your score",
+      scoreExpl: "Higher score = colder choices in this fictional quiz.",
+      again: "Play again",
+      share: "Share",
+      footer: "Made for mobile web ✨",
+      qLabel: (i,n)=>`Q ${i} / ${n}`,
+      shareText: (lvl,score,max)=>`I got "${lvl}" 🧠 (${score}/${max}). Try it:`
+    },
+    es: {
+      title: "Test de Nivel Psicópata",
+      desc: "Un quiz ficticio y divertido. Elige lo que harías — y te damos tu “nivel”.",
+      start: "Empezar",
+      how: "Cómo funciona",
+      howMsg: "20 preguntas. Cada respuesta suma puntos. Más puntos = opciones más “frías” (ficticio).",
+      disclaimer: "Solo para entretenimiento — no es un diagnóstico médico ni psicológico.",
+      pickHint: "Responde con honestidad 😌",
+      scoreLabel: "Tu puntaje",
+      scoreExpl: "Más puntaje = decisiones más frías en este quiz ficticio.",
+      again: "Jugar otra vez",
+      share: "Compartir",
+      footer: "Hecho para móvil ✨",
+      qLabel: (i,n)=>`P ${i} / ${n}`,
+      shareText: (lvl,score,max)=>`Me salió "${lvl}" 🧠 (${score}/${max}). Pruébalo:`
+    },
+    it: {
+      title: "Test del Livello Psicopatico",
+      desc: "Un quiz fittizio e divertente. Scegli cosa faresti — e scopri il tuo “livello”.",
+      start: "Inizia",
+      how: "Come funziona",
+      howMsg: "20 domande. Ogni risposta aggiunge punti. Più punti = scelte più “fredde” (fittizio).",
+      disclaimer: "Solo per intrattenimento — non è una diagnosi medica o psicologica.",
+      pickHint: "Rispondi sinceramente 😌",
+      scoreLabel: "Il tuo punteggio",
+      scoreExpl: "Punteggio più alto = scelte più fredde in questo quiz fittizio.",
+      again: "Gioca di nuovo",
+      share: "Condividi",
+      footer: "Pensato per mobile ✨",
+      qLabel: (i,n)=>`D ${i} / ${n}`,
+      shareText: (lvl,score,max)=>`Ho ottenuto "${lvl}" 🧠 (${score}/${max}). Provalo:`
+    },
+    ja: {
+      title: "サイコパス度テスト",
+      desc: "あくまでフィクションの遊びテスト。選択で“それっぽい度合い”を表示します。",
+      start: "スタート",
+      how: "遊び方",
+      howMsg: "全20問。回答ごとにポイント加算。高いほど“冷静寄り”という設定（フィクション）です。",
+      disclaimer: "※娯楽目的です。医療・心理診断ではありません。",
+      pickHint: "直感でどうぞ 😌",
+      scoreLabel: "あなたのスコア",
+      scoreExpl: "スコアが高いほど、フィクション上“冷静寄り”な選択が多いという設定です。",
+      again: "もう一回",
+      share: "シェア",
+      footer: "モバイル対応 ✨",
+      qLabel: (i,n)=>`${i} / ${n} 問`,
+      shareText: (lvl,score,max)=>`「${lvl}」だった！🧠（${score}/${max}）やってみて：`
+    }
+  };
+
+  // --- 20 questions (dry sarcasm, global-friendly) ---
+  const QUESTIONS = [
+    {k:"wallet",q:{en:"You find a wallet stuffed with cash and an ID.",es:"Encuentras una cartera llena de dinero y una identificación.",it:"Trovi un portafoglio pieno di contanti e un documento.",ja:"現金たっぷりの財布（身分証入り）を拾った。"},
+      a:[
+        {t:{en:"Return it. Hero arc unlocked.",es:"La devuelves. Modo héroe.",it:"La restituisci. Modalità eroe.",ja:"届ける。善行ルート。"},p:0},
+        {t:{en:"Call the owner first. Witnesses are useful.",es:"Llamas al dueño. Los testigos ayudan.",it:"Chiami il proprietario. I testimoni aiutano.",ja:"持ち主に連絡。目撃者、大事。"},p:1},
+        {t:{en:"Return the wallet. Keep the cash. Admin fee.",es:"Devuelves la cartera. Te quedas el dinero. Comisión.",it:"Restituisci il portafoglio. Tieni i contanti. Commissione.",ja:"財布は返す。現金は“手数料”。"},p:2},
+        {t:{en:"Keep it all. Karma can email you.",es:"Te lo quedas todo. Que el karma mande DM.",it:"Tieni tutto. Il karma può scriverti.",ja:"全部もらう。因果はDMでどうぞ。"},p:3}
+      ]},
+    {k:"line",q:{en:"Someone cuts in line in front of you.",es:"Alguien se mete en la fila delante de ti.",it:"Qualcuno ti passa davanti in fila.",ja:"列に割り込まれた。"},
+      a:[
+        {t:{en:"Politely call it out. With a smile.",es:"Lo señalas con educación. Sonriendo.",it:"Lo fai notare con gentilezza. Sorridendo.",ja:"笑顔で注意する。"},p:0},
+        {t:{en:"Let it go. Inner peace is cheaper.",es:"Lo dejas. La paz interior sale barata.",it:"Lasci perdere. La pace interiore costa meno.",ja:"流す。平和の方が安い。"},p:1},
+        {t:{en:"Stare until they combust.",es:"Lo miras hasta que se derrita.",it:"Fissi finché si scioglie.",ja:"視線で焼く。"},p:2},
+        {t:{en:"Cut ahead later. Balance restored.",es:"Luego te cuelas tú. Equilibrio.",it:"Poi li superi tu. Equilibrio.",ja:"後で割り込む。均衡。"},p:3}
+      ]},
+    {k:"secret",q:{en:"A friend tells you a secret that could benefit you.",es:"Un amigo te cuenta un secreto que te beneficia.",it:"Un amico ti confida un segreto che ti favorisce.",ja:"友人の秘密が自分の得になる。"},
+      a:[
+        {t:{en:"Keep it. Friendship DLC installed.",es:"Lo guardas. DLC de amistad.",it:"Lo tieni. DLC amicizia.",ja:"守る。友情DLC。"},p:0},
+        {t:{en:"Keep it, but mentally bookmark it.",es:"Lo guardas, pero lo marcas mentalmente.",it:"Lo tieni, ma lo segni in mente.",ja:"守るが脳内ブックマーク。"},p:1},
+        {t:{en:"Hint indirectly. ‘Accidentally’.",es:"Lo insinúas ‘sin querer’.",it:"Lo accenni ‘per caso’.",ja:"うっかり匂わせる。"},p:2},
+        {t:{en:"Use it. Career > vibes.",es:"Lo usas. Carrera > vibes.",it:"Lo usi. Carriera > vibes.",ja:"使う。キャリア＞空気。"},p:3}
+      ]},
+    {k:"credit",q:{en:"Your teammate did most of the work. You can take credit.",es:"Tu compañero hizo casi todo. Puedes llevarte el crédito.",it:"Il collega ha fatto quasi tutto. Puoi prenderti il merito.",ja:"チームの成果を自分の手柄にできる。"},
+      a:[
+        {t:{en:"Give them full credit.",es:"Le das todo el crédito.",it:"Dai a loro tutto il merito.",ja:"相手の功績にする。"},p:0},
+        {t:{en:"Share credit fairly. Radical concept.",es:"Lo compartes. Concepto radical.",it:"Condividi equamente. Concetto radicale.",ja:"公平に分ける。革命。"},p:1},
+        {t:{en:"Take a little extra. ‘Leadership’.",es:"Te quedas un extra. ‘Liderazgo’.",it:"Ti prendi un extra. ‘Leadership’.",ja:"ちょい多め。“リーダーシップ”。"},p:2},
+        {t:{en:"Take it all. Efficiency.",es:"Te lo quedas todo. Eficiencia.",it:"Te lo prendi tutto. Efficienza.",ja:"全部もらう。効率。"},p:3}
+      ]},
+    {k:"apology",q:{en:"Someone apologizes after hurting you.",es:"Alguien se disculpa tras lastimarte.",it:"Qualcuno si scusa dopo averti ferito.",ja:"傷つけた相手が謝ってきた。"},
+      a:[
+        {t:{en:"Accept and move on.",es:"Aceptas y sigues.",it:"Accetti e vai avanti.",ja:"受け入れて前へ。"},p:0},
+        {t:{en:"Accept, but set boundaries. Adulting.",es:"Aceptas, pero pones límites. Adulting.",it:"Accetti, ma metti limiti. Da adulti.",ja:"受け入れるが線引き。大人。"},p:1},
+        {t:{en:"Forgive later. Maybe.",es:"Perdonas luego. Quizá.",it:"Perdoni dopo. Forse.",ja:"たぶん後で。"},p:2},
+        {t:{en:"Keep it as leverage. For personal growth.",es:"Lo guardas como ventaja. ‘Crecimiento’.",it:"Lo tieni come leva. ‘Crescita personale’.",ja:"カードにする。自己成長。"},p:3}
+      ]},
+    {k:"argument",q:{en:"In an argument, you realize you’re wrong.",es:"En una discusión, te das cuenta de que estás equivocado.",it:"In una lite, capisci di avere torto.",ja:"口論中、自分が間違っていたと気づく。"},
+      a:[
+        {t:{en:"Admit it now. Respect unlocked.",es:"Lo admites ya. Respeto.",it:"Lo ammetti subito. Rispetto.",ja:"すぐ認める。好感度UP。"},p:0},
+        {t:{en:"Admit it later. With dignity.",es:"Lo admites luego. Con dignidad.",it:"Lo ammetti dopo. Con dignità.",ja:"後で認める。プライド保持。"},p:1},
+        {t:{en:"Change topic and exit.",es:"Cambias de tema y sales.",it:"Cambi argomento e chiudi.",ja:"話題を変えて退場。"},p:2},
+        {t:{en:"Double down. Truth is optional.",es:"Te aferras. La verdad es opcional.",it:"Insisti. La verità è opzionale.",ja:"押し通す。真実は任意。"},p:3}
+      ]},
+    {k:"stranger_phone",q:{en:"A stranger drops their phone on the street.",es:"Un desconocido deja caer su teléfono.",it:"Uno sconosciuto fa cadere il telefono.",ja:"見知らぬ人がスマホを落とした。"},
+      a:[
+        {t:{en:"Run and return it.",es:"Corres y lo devuelves.",it:"Corri e lo restituisci.",ja:"追いかけて返す。"},p:0},
+        {t:{en:"Pick it up and call out.",es:"Lo recoges y avisas.",it:"Lo raccogli e lo chiami.",ja:"拾って声をかける。"},p:1},
+        {t:{en:"Leave it. Society will handle it.",es:"Lo dejas. La sociedad se encargará.",it:"Lo lasci. Ci penserà la società.",ja:"放置。社会がなんとかする。"},p:2},
+        {t:{en:"Pocket it. New phone who dis?",es:"Te lo guardas. Nuevo móvil.",it:"Te lo metti in tasca. Nuovo telefono.",ja:"持ち去る。新機種ゲット。"},p:3}
+      ]},
+    {k:"gift",q:{en:"You receive a gift you hate.",es:"Recibes un regalo que odias.",it:"Ricevi un regalo che odi.",ja:"嫌いなプレゼントをもらった。"},
+      a:[
+        {t:{en:"Thank them sincerely.",es:"Agradeces de verdad.",it:"Ringrazi sinceramente.",ja:"素直に感謝。"},p:0},
+        {t:{en:"Thank them politely.",es:"Agradeces con educación.",it:"Ringrazi educatamente.",ja:"礼儀として感謝。"},p:1},
+        {t:{en:"Hint what you wanted next time.",es:"Insinúas lo que querías.",it:"Fai capire cosa volevi.",ja:"次回の希望を匂わせる。"},p:2},
+        {t:{en:"Make them feel bad. Efficient feedback.",es:"Les haces sentir mal. Feedback eficiente.",it:"Li fai sentire in colpa. Feedback efficiente.",ja:"罪悪感を与える。効率的FB。"},p:3}
+      ]},
+    {k:"rumor",q:{en:"You hear a juicy rumor.",es:"Escuchas un chisme jugoso.",it:"Senti un pettegolezzo succoso.",ja:"おいしい噂を聞いた。"},
+      a:[
+        {t:{en:"Keep it to yourself.",es:"Te lo guardas.",it:"Lo tieni per te.",ja:"黙ってる。"},p:0},
+        {t:{en:"Tell one trusted person.",es:"Se lo cuentas a alguien de confianza.",it:"Lo dici a una persona fidata.",ja:"信頼できる1人にだけ。"},p:1},
+        {t:{en:"Spread it lightly. Like seasoning.",es:"Lo difundes un poco. Como condimento.",it:"Lo spargi un po’. Come spezia.",ja:"少し広める。スパイス程度。"},p:2},
+        {t:{en:"Weaponize it. For ‘clarity’.",es:"Lo usas como arma. Por ‘claridad’.",it:"Lo usi come arma. Per ‘chiarezza’.",ja:"武器にする。“透明性”。"},p:3}
+      ]},
+    {k:"late",q:{en:"You’re late and can blame someone else.",es:"Llegas tarde y puedes culpar a otro.",it:"Sei in ritardo e puoi dare la colpa a un altro.",ja:"遅刻した。誰かのせいにできる。"},
+      a:[
+        {t:{en:"Own it.",es:"Lo admites.",it:"Te ne assumi la responsabilità.",ja:"自分の責任。"},p:0},
+        {t:{en:"Half-own it, half-blame reality.",es:"Mitad tú, mitad el universo.",it:"Metà tu, metà universo.",ja:"半分自分、半分世界。"},p:1},
+        {t:{en:"Blame them.",es:"Culpas a otro.",it:"Dai la colpa a loro.",ja:"相手のせい。"},p:2},
+        {t:{en:"Blame + request sympathy.",es:"Culpas y pides compasión.",it:"Colpa + cerchi pietà.",ja:"なすりつけ＋同情回収。"},p:3}
+      ]},
+    {k:"favor_owed",q:{en:"Someone owes you a favor.",es:"Alguien te debe un favor.",it:"Qualcuno ti deve un favore.",ja:"相手に貸しがある。"},
+      a:[
+        {t:{en:"Ask something fair.",es:"Pides algo justo.",it:"Chiedi qualcosa di giusto.",ja:"妥当なお願い。"},p:0},
+        {t:{en:"Save it for later.",es:"Lo guardas para después.",it:"Lo tieni per dopo.",ja:"とっておく。"},p:1},
+        {t:{en:"Ask something big.",es:"Pides algo grande.",it:"Chiedi qualcosa di grosso.",ja:"大きめを要求。"},p:2},
+        {t:{en:"Exploit it fully. No notes.",es:"Lo exprimes. Sin comentarios.",it:"Lo sfrutti al massimo. Nessuna nota.",ja:"限界まで使う。以上。"},p:3}
+      ]},
+    {k:"small_lie",q:{en:"A small lie would avoid trouble.",es:"Una pequeña mentira evitaría problemas.",it:"Una piccola bugia eviterebbe guai.",ja:"小さな嘘でトラブル回避できる。"},
+      a:[
+        {t:{en:"Tell the truth.",es:"Dices la verdad.",it:"Dici la verità.",ja:"正直に言う。"},p:0},
+        {t:{en:"Soft truth. Gentle packaging.",es:"Verdad suave. Con envoltorio.",it:"Verità morbida. Con confezione.",ja:"やわらかい真実。梱包付き。"},p:1},
+        {t:{en:"Small lie. For peace.",es:"Mentira pequeña. Por paz.",it:"Piccola bugia. Per la pace.",ja:"小さく嘘。平和のため。"},p:2},
+        {t:{en:"Lie confidently. Eye contact included.",es:"Mientes con seguridad. Con mirada.",it:"Menti con sicurezza. Con sguardo.",ja:"堂々と嘘。アイコンタクト込み。"},p:3}
+      ]},
+    {k:"message",q:{en:"You read a message but don’t want to reply.",es:"Lees un mensaje pero no quieres responder.",it:"Leggi un messaggio ma non vuoi rispondere.",ja:"既読したが返信したくない。"},
+      a:[
+        {t:{en:"Reply kindly.",es:"Respondes amable.",it:"Rispondi gentilmente.",ja:"丁寧に返す。"},p:0},
+        {t:{en:"Reply later. Like a normal person.",es:"Respondes luego. Normal.",it:"Rispondi dopo. Normale.",ja:"後で返す。普通。"},p:1},
+        {t:{en:"Leave on read.",es:"Lo dejas en visto.",it:"Lasci visualizzato.",ja:"既読スルー。"},p:2},
+        {t:{en:"Reply strategically to end it forever.",es:"Respondes para terminarlo para siempre.",it:"Rispondi per chiuderla per sempre.",ja:"二度と来ないように返す。"},p:3}
+      ]},
+    {k:"charity",q:{en:"A charity rep asks you for help on the street.",es:"Un voluntario te pide ayuda en la calle.",it:"Un volontario ti chiede aiuto per strada.",ja:"街で寄付を頼まれた。"},
+      a:[
+        {t:{en:"Donate if you can.",es:"Donas si puedes.",it:"Doni se puoi.",ja:"余裕があれば寄付。"},p:0},
+        {t:{en:"Smile and decline.",es:"Sonríes y rechazas.",it:"Sorridi e rifiuti.",ja:"笑って断る。"},p:1},
+        {t:{en:"Avoid eye contact. Classic.",es:"Evitas la mirada. Clásico.",it:"Eviti lo sguardo. Classico.",ja:"目を合わせない。王道。"},p:2},
+        {t:{en:"Pretend you’re a volunteer too.",es:"Finges ser voluntario también.",it:"Fingi di essere volontario anche tu.",ja:"自分もボランティアのフリ。"},p:3}
+      ]},
+    {k:"compliment",q:{en:"Someone compliments you. You suspect they want something.",es:"Te halagan. Sospechas que quieren algo.",it:"Ti fanno un complimento. Sospetti vogliano qualcosa.",ja:"褒められた。下心がありそう。"},
+      a:[
+        {t:{en:"Say thanks and move on.",es:"Gracias y sigues.",it:"Grazie e avanti.",ja:"感謝して流す。"},p:0},
+        {t:{en:"Say thanks, stay cautious.",es:"Gracias, pero atento.",it:"Grazie, ma cauto.",ja:"感謝しつつ警戒。"},p:1},
+        {t:{en:"Call it out gently.",es:"Lo señalas con suavidad.",it:"Lo fai notare con delicatezza.",ja:"やんわり指摘。"},p:2},
+        {t:{en:"Play along for maximum benefit.",es:"Sigues el juego para ganar.",it:"Stai al gioco per guadagnarci.",ja:"全力で乗っかって得る。"},p:3}
+      ]},
+    {k:"promise",q:{en:"You promised something. Now it’s inconvenient.",es:"Prometiste algo. Ahora te incomoda.",it:"Hai promesso qualcosa. Ora è scomodo.",ja:"約束したが面倒になった。"},
+      a:[
+        {t:{en:"Do it anyway.",es:"Lo haces igual.",it:"Lo fai comunque.",ja:"守る。"},p:0},
+        {t:{en:"Renegotiate honestly.",es:"Renegocias con honestidad.",it:"Rinegozi onestamente.",ja:"正直に相談。"},p:1},
+        {t:{en:"Cancel last minute. Iconic.",es:"Cancelas a última hora. Icónico.",it:"Annulli all’ultimo. Iconico.",ja:"直前キャンセル。伝説。"},p:2},
+        {t:{en:"Ghost. The classic.",es:"Desapareces. Clásico.",it:"Sparisci. Classico.",ja:"音信不通。王道。"},p:3}
+      ]},
+    {k:"rival",q:{en:"A rival fails publicly.",es:"Un rival fracasa en público.",it:"Un rivale fallisce in pubblico.",ja:"ライバルが人前で失敗した。"},
+      a:[
+        {t:{en:"Help them recover.",es:"Le ayudas.",it:"Lo aiuti.",ja:"フォローする。"},p:0},
+        {t:{en:"Stay neutral.",es:"Neutral.",it:"Neutrale.",ja:"中立。"},p:1},
+        {t:{en:"Enjoy it quietly.",es:"Lo disfrutas en silencio.",it:"Te la godi in silenzio.",ja:"心の中で喜ぶ。"},p:2},
+        {t:{en:"Make it worse. For science.",es:"Lo empeoras. Por ciencia.",it:"Peggiori. Per scienza.",ja:"追い打ち。検証目的。"},p:3}
+      ]},
+    {k:"mistake_profit",q:{en:"A stranger makes a mistake you could profit from.",es:"Un desconocido se equivoca y puedes ganar.",it:"Uno sconosciuto sbaglia e tu puoi guadagnarci.",ja:"他人のミスで得できる。"},
+      a:[
+        {t:{en:"Point it out.",es:"Lo señalas.",it:"Lo fai notare.",ja:"教える。"},p:0},
+        {t:{en:"Hint subtly.",es:"Lo insinúas.",it:"Accenni.",ja:"それとなく。"},p:1},
+        {t:{en:"Take the win quietly.",es:"Te aprovechas en silencio.",it:"Ne approfitti in silenzio.",ja:"黙って得する。"},p:2},
+        {t:{en:"Maximize profit. Respectfully.",es:"Maximizas la ganancia. Con respeto.",it:"Massimizzi il profitto. Con rispetto.",ja:"最大化。丁寧に。"},p:3}
+      ]},
+    {k:"team_scapegoat",q:{en:"Your team is failing. One person can be scapegoated.",es:"Tu equipo falla. Puedes culpar a uno.",it:"La squadra va male. Puoi dare la colpa a uno.",ja:"チームが失敗。1人に責任を押し付けられる。"},
+      a:[
+        {t:{en:"Protect them.",es:"Lo proteges.",it:"Lo proteggi.",ja:"守る。"},p:0},
+        {t:{en:"Focus on solutions.",es:"Te enfocas en soluciones.",it:"Punti alle soluzioni.",ja:"解決に集中。"},p:1},
+        {t:{en:"Let them take the heat.",es:"Dejas que cargue.",it:"Lo lasci nel mirino.",ja:"その人に任せる。"},p:2},
+        {t:{en:"Throw them under the bus.",es:"Lo sacrificas.",it:"Lo scarichi.",ja:"完全に切る。"},p:3}
+      ]},
+    {k:"conflict_friends",q:{en:"Two friends are fighting and both want you on their side.",es:"Dos amigos pelean y ambos te quieren de su lado.",it:"Due amici litigano e ti vogliono dalla loro parte.",ja:"友人同士の喧嘩で味方を求められる。"},
+      a:[
+        {t:{en:"Support both.",es:"Apoyas a ambos.",it:"Sostieni entrambi.",ja:"両方を支える。"},p:0},
+        {t:{en:"Stay neutral.",es:"Te mantienes neutral.",it:"Resti neutrale.",ja:"中立。"},p:1},
+        {t:{en:"Pick the stronger side.",es:"Eliges al más fuerte.",it:"Scegli il più forte.",ja:"強い方につく。"},p:2},
+        {t:{en:"Stir the drama. Minimal effort, maximum output.",es:"Avivas el drama. Poco esfuerzo, mucho resultado.",it:"Alimenti il dramma. Poco sforzo, massimo risultato.",ja:"燃やす。低コスト高効果。"},p:3}
+      ]},
+    {k:"prank",q:{en:"You can prank someone and never get caught.",es:"Puedes hacer una broma sin que te atrapen.",it:"Puoi fare uno scherzo senza essere scoperto.",ja:"バレないイタズラができる。"},
+      a:[
+        {t:{en:"Don’t. Growth mindset.",es:"No. Mentalidad de crecimiento.",it:"No. Mentalità di crescita.",ja:"しない。成長。"},p:0},
+        {t:{en:"Only harmless fun.",es:"Solo si es inofensiva.",it:"Solo se innocuo.",ja:"無害なら。"},p:1},
+        {t:{en:"A little chaos is fine.",es:"Un poco de caos ok.",it:"Un po’ di caos va bene.",ja:"少しならアリ。"},p:2},
+        {t:{en:"Maximum chaos. For the timeline.",es:"Caos máximo. Por el feed.",it:"Caos massimo. Per il feed.",ja:"最大限。タイムラインのため。"},p:3}
+      ]},
+    {k:"pet",q:{en:"A friend asks you to watch their pet. It’s inconvenient.",es:"Un amigo te pide cuidar su mascota. Te incomoda.",it:"Un amico ti chiede di badare al suo animale. È scomodo.",ja:"友人にペットを預かってと言われたが面倒。"},
+      a:[
+        {t:{en:"Help gladly.",es:"Ayudas con gusto.",it:"Aiuti volentieri.",ja:"喜んで引き受ける。"},p:0},
+        {t:{en:"Help, but set limits.",es:"Ayudas pero pones límites.",it:"Aiuti ma metti limiti.",ja:"条件を決めて引き受ける。"},p:1},
+        {t:{en:"Say no with an excuse.",es:"Dices que no con excusa.",it:"Dici no con una scusa.",ja:"適当な理由で断る。"},p:2},
+        {t:{en:"Say yes, then disappear.",es:"Dices que sí y desapareces.",it:"Dici sì e poi sparisci.",ja:"引き受けてから音信不通。"},p:3}
+      ]},
+    {k:"kindness_dislike",q:{en:"Someone you dislike is kind to you.",es:"Alguien que no te cae bien es amable contigo.",it:"Qualcuno che non ti piace è gentile con te.",ja:"苦手な人が親切にしてくれた。"},
+      a:[
+        {t:{en:"Appreciate it.",es:"Lo aprecias.",it:"Lo apprezzi.",ja:"素直に感謝。"},p:0},
+        {t:{en:"Be polite.",es:"Eres educado.",it:"Sei educato.",ja:"礼儀で返す。"},p:1},
+        {t:{en:"Give a cold response.",es:"Respuesta fría.",it:"Risposta fredda.",ja:"冷たく返す。"},p:2},
+        {t:{en:"Store it for later. Data is data.",es:"Lo guardas para después. Datos.",it:"Lo tieni per dopo. Dati.",ja:"記録する。データ。"},p:3}
+      ]},
+    {k:"parking_spot",q:{en:"You see someone waiting for a parking spot. You could take it.",es:"Ves a alguien esperando un lugar para estacionar. Puedes tomarlo.",it:"Vedi qualcuno che aspetta un parcheggio. Puoi prenderlo.",ja:"駐車待ちの人がいるが横取りできる。"},
+      a:[
+        {t:{en:"Let them have it.",es:"Se lo dejas.",it:"Lo lasci a loro.",ja:"譲る。"},p:0},
+        {t:{en:"Wave, confirm, then move on.",es:"Saludas y sigues.",it:"Fai un cenno e vai.",ja:"合図して通り過ぎる。"},p:1},
+        {t:{en:"Take it. They’ll survive.",es:"Lo tomas. Sobrevivirán.",it:"Lo prendi. Sopravviveranno.",ja:"取る。生きていける。"},p:2},
+        {t:{en:"Take it and act confused. Performance art.",es:"Lo tomas y finges confusión. Arte.",it:"Lo prendi e fai il vago. Arte.",ja:"取ってとぼける。芸術。"},p:3}
+      ]}
+  ];
+
+  // --- Scoring tiers (dry sarcasm) ---
+  function scoreToLevel(s, max){
+    const pct = s / max;
+
+    if (pct < 0.25) return {
+      key:"Certified Decent Human™",
+      color:"var(--good)",
+      desc:{
+        en:"You’re considerate. Either that, or your PR team is excellent.",
+        es:"Eres considerado. O tu equipo de PR es buenísimo.",
+        it:"Sei premuroso. O il tuo team PR è fenomenale.",
+        ja:"だいぶ善人。もしくは広報が優秀。"
+      }
+    };
+
+    if (pct < 0.5) return {
+      key:"Quietly Strategic",
+      color:"var(--good)",
+      desc:{
+        en:"You choose your battles. And occasionally your victims. (Joking.)",
+        es:"Eliges tus batallas. Y a veces a tus víctimas. (Broma.)",
+        it:"Scegli le tue battaglie. E a volte le vittime. (Scherzo.)",
+        ja:"戦う場所は選ぶ。たまに相手も。※冗談"
+      }
+    };
+
+    if (pct < 0.75) return {
+      key:"Emotionally Efficient",
+      color:"var(--warn)",
+      desc:{
+        en:"Feelings are real. You just don’t have time for all of them.",
+        es:"Los sentimientos existen. Solo que no tienes tiempo para todos.",
+        it:"I sentimenti esistono. Solo che non hai tempo per tutti.",
+        ja:"感情はある。全部に付き合う時間がないだけ。"
+      }
+    };
+
+    return {
+      key:"Suspiciously Calm",
+      color:"var(--bad)",
+      desc:{
+        en:"You’re so composed it’s unsettling. HR is drafting an email as we speak.",
+        es:"Eres tan sereno que inquietas. RR.HH. ya está redactando un correo.",
+        it:"Sei così composto che inquieti. HR sta già scrivendo una mail.",
+        ja:"落ち着きすぎて怖い。人事がメールを書き始めた。"
+      }
+    };
+  }
+
+  // --- App logic ---
+  const TOTAL = 20;
+  const quiz = QUESTIONS.slice(0, TOTAL);
+
+  let lang = "en";
+  let idx = 0;
+  let score = 0;
+
+  const elLang = document.getElementById("lang");
+  const screenTitle = document.getElementById("screenTitle");
+  const screenQuiz = document.getElementById("screenQuiz");
+  const screenResult = document.getElementById("screenResult");
+
+  const appTitleTiny = document.getElementById("appTitleTiny");
+  const appTitle = document.getElementById("appTitle");
+  const appDesc = document.getElementById("appDesc");
+  const disclaimer = document.getElementById("disclaimer");
+
+  const btnStart = document.getElementById("btnStart");
+  const btnHow = document.getElementById("btnHow");
+
+  const progressText = document.getElementById("progressText");
+  const barFill = document.getElementById("barFill");
+  const qText = document.getElementById("qText");
+  const answers = document.getElementById("answers");
+  const scoreHint = document.getElementById("scoreHint");
+
+  const resultTitle = document.getElementById("resultTitle");
+  const resultLevel = document.getElementById("resultLevel");
+  const resultDesc = document.getElementById("resultDesc");
+  const scoreLabel = document.getElementById("scoreLabel");
+  const scoreValue = document.getElementById("scoreValue");
+  const scoreMax = document.getElementById("scoreMax");
+  const scoreExpl = document.getElementById("scoreExpl");
+  const btnRestart = document.getElementById("btnRestart");
+  const btnShare = document.getElementById("btnShare");
+  const footerNote = document.getElementById("footerNote");
+  const dot = document.getElementById("dot");
+  const dot2 = document.getElementById("dot2");
+
+  function setLang(newLang){
+    lang = newLang;
+    const t = T[lang];
+    document.documentElement.lang = lang === "ja" ? "ja" : "en";
+    appTitleTiny.textContent = t.title;
+    appTitle.textContent = t.title;
+    appDesc.textContent = t.desc;
+    btnStart.textContent = t.start;
+    btnHow.textContent = t.how;
+    disclaimer.textContent = t.disclaimer;
+    scoreHint.textContent = t.pickHint;
+    scoreLabel.textContent = t.scoreLabel;
+    scoreExpl.textContent = t.scoreExpl;
+    btnRestart.textContent = t.again;
+    btnShare.textContent = t.share;
+    footerNote.textContent = t.footer;
+
+    if (!screenQuiz.classList.contains("hidden")) renderQuestion();
+    if (!screenResult.classList.contains("hidden")) renderResult();
+  }
+
+  function show(el){
+    [screenTitle, screenQuiz, screenResult].forEach(s=>s.classList.add("hidden"));
+    el.classList.remove("hidden");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function start(){
+    idx = 0;
+    score = 0;
+    show(screenQuiz);
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const t = T[lang];
+    const q = quiz[idx];
+    progressText.textContent = t.qLabel(idx+1, TOTAL);
+    barFill.style.width = `${Math.round(((idx) / TOTAL) * 100)}%`;
+    qText.textContent = q.q[lang] || q.q.en;
+
+    answers.innerHTML = "";
+    q.a.forEach((opt, i)=>{
+      const b = document.createElement("button");
+      b.className = "answer";
+      b.type = "button";
+      b.textContent = opt.t[lang] || opt.t.en;
+      b.addEventListener("click", ()=>choose(i));
+      answers.appendChild(b);
+    });
+  }
+
+  function choose(i){
+    const opt = quiz[idx].a[i];
+    score += opt.p;
+    idx++;
+
+    if (idx >= TOTAL){
+      show(screenResult);
+      renderResult();
+      return;
+    }
+    renderQuestion();
+  }
+
+  function renderResult(){
+    const t = T[lang];
+    const max = TOTAL * 3;
+    const lvl = scoreToLevel(score, max);
+
+    dot2.style.background = lvl.color;
+    dot2.style.boxShadow = `0 0 0 6px color-mix(in srgb, ${lvl.color} 18%, transparent)`;
+    dot.style.background = lvl.color;
+    dot.style.boxShadow = `0 0 0 6px color-mix(in srgb, ${lvl.color} 18%, transparent)`;
+
+    resultTitle.textContent = t.title;
+    resultLevel.textContent = lvl.key;
+    resultDesc.textContent = (lvl.desc[lang] || lvl.desc.en);
+
+    scoreValue.textContent = String(score);
+    scoreMax.textContent = ` / ${max}`;
+    barFill.style.width = `100%`;
+  }
+
+  async function share(){
+    const max = TOTAL * 3;
+    const lvl = scoreToLevel(score, max).key;
+    const msg = T[lang].shareText(lvl, score, max);
+    const url = location.href;
+
+    if (navigator.share){
+      try { await navigator.share({ title: T[lang].title, text: msg, url }); } catch(e) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(`${msg} ${url}`);
+        alert(lang==="ja" ? "シェア文をコピーしました！" : "Copied share text!");
+      } catch(e) {
+        alert(`${msg} ${url}`);
+      }
+    }
+  }
+
+  elLang.addEventListener("change", (e)=> setLang(e.target.value));
+  btnStart.addEventListener("click", start);
+  btnRestart.addEventListener("click", ()=> show(screenTitle));
+  btnShare.addEventListener("click", share);
+  btnHow.addEventListener("click", ()=> alert(T[lang].howMsg));
+
+  setLang("en");
+</script>
+</body>
+</html>
